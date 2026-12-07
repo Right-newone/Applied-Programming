@@ -1,37 +1,25 @@
 import sys
+sys.path.append(r"C:\Aplication Programming\Lab2")
 import pandas as pd
-from PyQt5.QtWidgets import (QApplication, QWidget, QTableWidget, QVBoxLayout, QTableWidgetItem)
-
-app = QApplication(sys.argv)
-
-dataset = r"C:\Aplication Programming\Lab2\annotation.csv"
-try:
-    df = pd.read_csv(dataset, sep=';')
-except FileNotFoundError:
-    print("Ошибка: Файл не найден! Проверьте путь.")
-    sys.exit()
+from iterators import Iterator
+from PyQt5.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
+                             QListWidget, QListWidgetItem, QLabel, QPushButton,
+                             QFileDialog)
+from PyQt5.QtGui import QPixmap
+from PyQt5.QtCore import Qt
 
 
-window = QWidget()
-window.setWindowTitle("Просмотр датасета из Лабы №2")
-window.resize(800, 720)
-
-table = QTableWidget()
-table.setRowCount(df.shape[0])
-table.setColumnCount(df.shape[1])
-
-table.setHorizontalHeaderLabels(df.columns)
-
-for col in range(df.shape[1]):
-    for row in range(df.shape[0]):
-        item = QTableWidgetItem(str(df.iat[row, col]))
-        table.setItem(row, col, item)
-
-layout = QVBoxLayout()
-layout.addWidget(table)
-window.setLayout(layout)
-
-window.show()
 
 
-sys.exit(app.exec_())
+def main() -> None:
+    """
+    Основная функция программы: Запуск приложения.
+    """
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.setWindowTitle('Laba5 - Графическое приложение')
+    window.show()
+    sys.exit(app.exec_())
+
+if __name__ == '__main__':
+    main()
