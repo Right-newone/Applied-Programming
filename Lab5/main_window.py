@@ -23,8 +23,8 @@ class MyDialog(QDialog, Ui_Dialog):
         msg = QMessageBox(self)
         msg.setWindowTitle("Выбор источника")
         msg.setText("Что вы хотите открыть?")
-        btn_folder = msg.addButton("📁 Папку", QMessageBox.AcceptRole)
-        btn_file   = msg.addButton("📄 CSV-файл", QMessageBox.AcceptRole)
+        btn_folder = msg.addButton("Папку", QMessageBox.AcceptRole)
+        btn_file   = msg.addButton("CSV-файл", QMessageBox.AcceptRole)
         msg.addButton("Отмена", QMessageBox.RejectRole)
         msg.exec_()
 
@@ -86,12 +86,10 @@ class MyDialog(QDialog, Ui_Dialog):
                     label_w, 
                     label_h, 
                     Qt.KeepAspectRatio,           
-                    Qt.SmoothTransformation      
-                )
+                    Qt.SmoothTransformation)
 
             self.img.setPixmap(pixmap)
         self.setWindowTitle(f"[{self.current_index + 1}/{len(self.paths)}]")
-
 
 def main() -> None:
     """
